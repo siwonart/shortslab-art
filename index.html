@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShortsLab | 쇼츠공장</title>
+  <link rel="stylesheet" href="/styles.css?v=20260704-shortslab-1">
+</head>
+<body class="ai-console-body">
+  <header class="ai-console-header">
+    <a class="ai-console-brand" href="/">
+      <span aria-hidden="true"></span>
+      ShortsLab
+    </a>
+    <nav class="ai-console-nav" aria-label="AI Studio sections">
+      <a class="is-active" href="#image-generation" data-ai-console-tab="image">이미지 생성</a>
+      <a href="#video-generation" data-ai-console-tab="video">영상 생성</a>
+      <a href="#pricing" data-ai-console-tab="pricing">Pricing</a>
+    </nav>
+  </header>
+
+  <main class="ai-console-shell">
+    <section class="ai-console-intro">
+      <p class="ai-console-kicker">ShortsLab Beta · 쇼츠공장</p>
+      <h1>유튜브·쇼츠·릴스 제작자를 위한 한국어 AI 생성 플랫폼.</h1>
+      <p>이미지는 무료 테스트로 시작하고, 영상 생성은 크레딧 결제자만 사용할 수 있는 프리미엄 기능으로 운영합니다. 생성 결과는 히스토리에 저장해 다시 확인할 수 있게 준비합니다.</p>
+    </section>
+
+    <section class="ai-console-workspace" aria-label="AI generation workspace">
+      <aside class="ai-console-panel">
+        <section class="ai-console-panel-section is-active" id="image-generation" data-ai-panel="image">
+          <div class="ai-console-panel-head">
+            <span>Image AI</span>
+            <h2>이미지 생성</h2>
+            <p>무료 이미지 생성은 동일 PC 기준 5회까지 테스트할 수 있습니다. 이메일은 연락용으로만 사용합니다.</p>
+          </div>
+
+          <label class="ai-console-field">
+            <span>모델</span>
+            <select>
+              <option>빠른 이미지 생성 Beta</option>
+              <option>쇼츠 썸네일 Beta</option>
+              <option>인스타 릴스 커버 Beta</option>
+            </select>
+          </label>
+
+          <label class="ai-console-field">
+            <span>참고 이미지 업로드</span>
+            <input type="file" accept="image/*" data-image-input>
+          </label>
+
+          <label class="ai-console-field">
+            <span>이메일 <small>연락용</small></span>
+            <input type="email" placeholder="name@example.com" data-image-email>
+          </label>
+
+          <label class="ai-console-field">
+            <span>프롬프트</span>
+            <textarea rows="8" placeholder="예: 여름 신상품을 소개하는 쇼츠 썸네일, 고급스럽고 클릭하고 싶은 분위기" data-image-prompt></textarea>
+          </label>
+
+          <div class="ai-console-options">
+            <button type="button">쇼츠 썸네일</button>
+            <button type="button">릴스 커버</button>
+            <button type="button">광고 이미지</button>
+          </div>
+
+          <button class="ai-console-primary" type="button" data-image-create>이미지 생성하기</button>
+          <p class="ai-console-status" data-image-status>동일 PC 기준 남은 무료 테스트: 5회</p>
+        </section>
+
+        <section class="ai-console-panel-section" id="video-generation" data-ai-panel="video" hidden>
+          <div class="ai-console-panel-head">
+            <span>Video AI</span>
+            <h2>영상 생성</h2>
+            <p>AI 영상 생성은 고비용 연산이 필요한 프리미엄 기능입니다. 무료 제공 없이 크레딧 결제 완료 후 사용 가능합니다.</p>
+          </div>
+
+          <label class="ai-console-field">
+            <span>영상 타입</span>
+            <select disabled>
+              <option>빠른 테스트</option>
+              <option>인스타 기본</option>
+              <option>고급 영상</option>
+            </select>
+          </label>
+
+          <label class="ai-console-field">
+            <span>원본 이미지</span>
+            <input type="file" accept="image/*" disabled>
+          </label>
+
+          <label class="ai-console-field">
+            <span>참고 이미지</span>
+            <input type="file" accept="image/*" disabled>
+          </label>
+
+          <label class="ai-console-field">
+            <span>영상 프롬프트</span>
+            <textarea rows="8" disabled placeholder="예: 제품 사진을 9:16 쇼츠 광고 영상처럼 움직이게 만들기"></textarea>
+          </label>
+
+          <div class="ai-console-lock-note">
+            <strong>크레딧 결제자 전용</strong>
+            <p>비결제 상태에서는 영상 API 호출이 실행되지 않습니다. 내부 엔진은 원가와 품질에 따라 Seedance, Kling, Veo 계열로 라우팅됩니다.</p>
+          </div>
+
+          <button class="ai-console-primary is-locked" type="button" data-video-locked>영상 생성권 구매 후 사용</button>
+          <p class="ai-console-status" data-video-status>영상 무료 테스트 0회 · 크레딧 결제 후 사용 가능</p>
+        </section>
+
+        <section class="ai-console-panel-section" id="pricing" data-ai-panel="pricing" hidden>
+          <div class="ai-console-panel-head">
+            <span>Pricing</span>
+            <h2>베타 이용 정책</h2>
+            <p>이미지는 대중 유입용 무료 테스트, 영상은 크레딧 기반 유료 기능으로 분리합니다.</p>
+          </div>
+
+          <div class="ai-console-mini-pricing">
+            <article>
+              <h3>이미지 생성</h3>
+              <p>무료 5회 테스트</p>
+              <small>이후 크레딧 구매 예정</small>
+            </article>
+            <article>
+              <h3>영상 생성</h3>
+              <p>크레딧 전용</p>
+              <small>Starter 5,000원부터 준비</small>
+            </article>
+          </div>
+        </section>
+      </aside>
+
+      <section class="ai-console-stage">
+        <section class="ai-console-main-section is-active" data-ai-main="image">
+          <div class="ai-console-stage-head">
+            <div>
+              <span>Preview</span>
+              <h2>이미지 생성 미리보기</h2>
+            </div>
+            <p>무료 테스트는 동일 PC 기준으로 기록됩니다.</p>
+          </div>
+          <div class="ai-console-image-preview" data-image-preview>
+            <div>
+              <span>IMAGE RESULT</span>
+              <p>썸네일, 릴스 커버, 광고 이미지 초안을 빠르게 테스트합니다.</p>
+            </div>
+          </div>
+          <div class="ai-console-history">
+            <article>
+              <span>Sample</span>
+              <h3>쇼츠 썸네일</h3>
+              <p>유튜브 쇼츠와 릴스용 첫 화면 이미지를 빠르게 구성합니다.</p>
+            </article>
+            <article>
+              <span>Sample</span>
+              <h3>릴스 커버</h3>
+              <p>인스타 릴스의 주제와 분위기에 맞춘 커버 이미지를 만듭니다.</p>
+            </article>
+            <article>
+              <span>Sample</span>
+              <h3>광고 이미지</h3>
+              <p>상품, 강의, 개인 브랜드 홍보용 이미지를 가볍게 테스트합니다.</p>
+            </article>
+          </div>
+          <div class="ai-console-generated-history">
+            <div class="ai-console-stage-head compact">
+              <div>
+                <span>History</span>
+                <h2>생성 히스토리</h2>
+              </div>
+              <p>같은 PC 또는 이메일 기준으로 결과를 다시 불러옵니다.</p>
+            </div>
+            <div class="ai-console-history-list" data-assets-history>
+              <p>아직 저장된 생성 결과가 없습니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="ai-console-main-section" data-ai-main="video" hidden>
+          <div class="ai-console-stage-head">
+            <div>
+              <span>Premium Video Samples</span>
+              <h2>영상은 샘플로 품질을 먼저 보여줍니다</h2>
+            </div>
+            <p>생성 버튼보다 샘플 퀄리티가 먼저 보이도록 구성했습니다.</p>
+          </div>
+          <div class="ai-console-video-showcase">
+            <video src="/assets/ai-studio/samples/abstract-owl-night-curator.mp4" controls muted loop playsinline preload="metadata"></video>
+            <div>
+              <span>Featured sample</span>
+              <h3>이미지 한 장을 9:16 숏폼 영상으로 확장</h3>
+              <p>영상 생성은 결제자 전용입니다. 샘플은 사용자가 기대할 수 있는 영상 톤과 연출 수준을 보여주는 영역입니다.</p>
+            </div>
+          </div>
+          <div class="ai-console-sample-grid">
+            <article>
+              <span>01</span>
+              <h3>제품 사진이 쇼츠 광고처럼 움직이는 영상</h3>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>브랜드 사진이 인스타 릴스 인트로로 바뀌는 영상</h3>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>인물 사진 기반 숏폼 프로필 영상</h3>
+            </article>
+            <article>
+              <span>04</span>
+              <h3>공간 사진이 매장 홍보 영상으로 바뀌는 샘플</h3>
+            </article>
+          </div>
+        </section>
+
+        <section class="ai-console-main-section" data-ai-main="pricing" hidden>
+          <div class="ai-console-stage-head">
+            <div>
+              <span>Pricing</span>
+              <h2>이미지는 무료 유입, 영상은 크레딧 유료</h2>
+            </div>
+            <p>초기 베타 가격은 결제/크레딧 구조 안정화 후 조정할 수 있습니다.</p>
+          </div>
+          <div class="ai-console-pricing-grid">
+            <article>
+              <span>IMAGE</span>
+              <h3>이미지 생성</h3>
+              <strong>무료 5회 테스트</strong>
+              <p>동일 PC 기준 무료 5회. 이후 이미지 크레딧 구매 방식으로 전환 예정입니다.</p>
+            </article>
+            <article>
+              <span>STARTER</span>
+              <h3>영상 생성 Starter</h3>
+              <strong>5,000원</strong>
+              <p>빠른 테스트용 영상 크레딧. 무료 생성은 제공하지 않습니다.</p>
+            </article>
+            <article>
+              <span>BASIC</span>
+              <h3>영상 생성 Basic</h3>
+              <strong>10,000원</strong>
+              <p>인스타 기본 영상 제작을 위한 크레딧 패키지입니다.</p>
+            </article>
+            <article>
+              <span>CREATOR</span>
+              <h3>영상 생성 Creator</h3>
+              <strong>30,000원</strong>
+              <p>쇼츠·릴스 제작자를 위한 고급 영상 크레딧 패키지입니다.</p>
+            </article>
+          </div>
+          <div class="ai-console-policy">
+            <h3>Beta 운영 정책</h3>
+            <p>영상 생성 결과는 API 품질 편차가 있을 수 있습니다. API 오류나 생성 실패는 크레딧을 반환하되, 단순 결과 불만족은 자동 환불 대상이 아닙니다. 생성 중 중복 클릭 차단, taskId 저장, 결과 영상 저장, 실패 시 크레딧 반환, 관리자 로그 확인, 다운로드 기능, 생성 히스토리 구조로 운영합니다.</p>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <footer class="shortslab-footer">
+    <strong>ShortsLab · 쇼츠공장</strong>
+    <span>한국어 AI 이미지·영상 생성 플랫폼</span>
+    <small>Operated by SiwonArt</small>
+  </footer>
+
+  <script>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll("[data-ai-console-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-ai-panel]"));
+      const mains = Array.from(document.querySelectorAll("[data-ai-main]"));
+      const imageStatus = document.querySelector("[data-image-status]");
+      const imagePreview = document.querySelector("[data-image-preview]");
+      const imagePrompt = document.querySelector("[data-image-prompt]");
+      const imageEmail = document.querySelector("[data-image-email]");
+      const imageCreateButton = document.querySelector("[data-image-create]");
+      const historyList = document.querySelector("[data-assets-history]");
+      const videoStatus = document.querySelector("[data-video-status]");
+      const imageDeviceKey = "shortslab_ai_image_device_id_v1";
+      const maxFreeImageCount = 5;
+      const assetsEndpoint = "/.netlify/functions/ai-assets";
+      let isCreatingImage = false;
+
+      const ensureDeviceId = () => {
+        let value = localStorage.getItem(imageDeviceKey);
+        if (!value) {
+          value = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+          localStorage.setItem(imageDeviceKey, value);
+        }
+        return value;
+      };
+
+      const setImageStatus = message => {
+        if (imageStatus) imageStatus.textContent = message;
+      };
+
+      const escapeHtml = value => String(value || "").replace(/[<>&]/g, char => ({
+        "<": "&lt;",
+        ">": "&gt;",
+        "&": "&amp;"
+      }[char]));
+
+      const renderAssetPreview = asset => {
+        if (!imagePreview || !asset) return;
+        const resultUrl = asset.result_url || asset.thumbnail_url || "";
+        imagePreview.innerHTML = `
+          <div>
+            <span>${asset.type === "video" ? "VIDEO RESULT" : "IMAGE RESULT"}</span>
+            ${resultUrl ? `<img class="ai-console-result-image" src="${resultUrl}" alt="AI generated result">` : ""}
+            <p>${escapeHtml(asset.prompt || "생성 결과")}</p>
+            <small>${escapeHtml(asset.model || "AI model")} · ${escapeHtml(asset.status || "succeeded")}</small>
+          </div>
+        `;
+      };
+
+      const renderHistory = assets => {
+        if (!historyList) return;
+        if (!assets || !assets.length) {
+          historyList.innerHTML = "<p>아직 저장된 생성 결과가 없습니다.</p>";
+          return;
+        }
+        historyList.innerHTML = assets.slice(0, 12).map(asset => `
+          <article>
+            ${asset.thumbnail_url || asset.result_url ? `<img src="${asset.thumbnail_url || asset.result_url}" alt="Generated asset thumbnail">` : ""}
+            <div>
+              <span>${escapeHtml(asset.type || "asset")} · ${escapeHtml(asset.status || "")}</span>
+              <h3>${escapeHtml(asset.prompt || "생성 결과")}</h3>
+              <p>${escapeHtml(asset.model || "")}</p>
+              ${asset.result_url ? `<a href="${asset.result_url}" target="_blank" rel="noopener noreferrer">결과 보기</a>` : ""}
+            </div>
+          </article>
+        `).join("");
+      };
+
+      const loadHistory = async () => {
+        ensureDeviceId();
+        const params = new URLSearchParams({
+          deviceId: localStorage.getItem(imageDeviceKey) || "",
+          email: imageEmail?.value?.trim() || ""
+        });
+        try {
+          const response = await fetch(`${assetsEndpoint}?action=history&${params.toString()}`);
+          const data = await response.json();
+          const assets = Array.isArray(data.assets) ? data.assets : [];
+          renderHistory(assets);
+          const usedImages = assets.filter(asset => asset.type === "image").length;
+          const remaining = Math.max(0, maxFreeImageCount - usedImages);
+          setImageStatus(`동일 PC 기준 남은 무료 테스트: ${remaining}회`);
+        } catch (error) {
+          renderHistory([]);
+          setImageStatus("히스토리를 불러오지 못했습니다. 이미지 생성은 다시 시도할 수 있습니다.");
+        }
+      };
+
+      const showTab = name => {
+        tabs.forEach(tab => tab.classList.toggle("is-active", tab.dataset.aiConsoleTab === name));
+        panels.forEach(panel => {
+          const active = panel.dataset.aiPanel === name;
+          panel.hidden = !active;
+          panel.classList.toggle("is-active", active);
+        });
+        mains.forEach(main => {
+          const active = main.dataset.aiMain === name;
+          main.hidden = !active;
+          main.classList.toggle("is-active", active);
+        });
+      };
+
+      tabs.forEach(tab => {
+        tab.addEventListener("click", event => {
+          event.preventDefault();
+          const name = tab.dataset.aiConsoleTab;
+          showTab(name);
+          history.replaceState(null, "", tab.getAttribute("href"));
+        });
+      });
+
+      imageEmail?.addEventListener("change", loadHistory);
+
+      imageCreateButton?.addEventListener("click", async () => {
+        if (isCreatingImage) return;
+        const prompt = imagePrompt?.value?.trim() || "";
+        if (!prompt) {
+          setImageStatus("프롬프트를 입력해 주세요.");
+          return;
+        }
+        isCreatingImage = true;
+        imageCreateButton.disabled = true;
+        setImageStatus("이미지 생성 중...");
+        try {
+          const response = await fetch(`${assetsEndpoint}?action=create-image`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              deviceId: ensureDeviceId(),
+              email: imageEmail?.value?.trim() || "",
+              prompt,
+              model: "image-beta"
+            })
+          });
+          const data = await response.json();
+          if (!response.ok || !data.ok) {
+            throw new Error(data.error || data.code || `요청 실패 (${response.status})`);
+          }
+          renderAssetPreview(data.asset);
+          setImageStatus(`이미지 생성 완료 · 남은 무료 테스트: ${data.remaining}회`);
+          await loadHistory();
+        } catch (error) {
+          setImageStatus(`이미지 생성 실패: ${error.message}`);
+        } finally {
+          isCreatingImage = false;
+          imageCreateButton.disabled = false;
+        }
+      });
+
+      document.querySelector("[data-video-locked]")?.addEventListener("click", () => {
+        if (videoStatus) {
+          videoStatus.textContent = "크레딧 결제 전에는 영상 생성 요청이 실행되지 않습니다.";
+        }
+      });
+
+      const initialHash = window.location.hash.replace("#", "");
+      if (initialHash === "video-generation") {
+        showTab("video");
+      } else if (initialHash === "pricing") {
+        showTab("pricing");
+      } else {
+        showTab("image");
+      }
+      loadHistory();
+    })();
+  </script>
+</body>
+</html>

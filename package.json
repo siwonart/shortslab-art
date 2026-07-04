@@ -1,0 +1,9 @@
+{
+  "name": "shortslab-art",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ShortsLab Korean AI image and video generation MVP",
+  "dependencies": {
+    "@google/genai": "latest"
+  }
+}
